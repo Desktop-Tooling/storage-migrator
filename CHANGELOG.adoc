@@ -1,0 +1,12 @@
+= Changelog
+:toc:
+
+== Unreleased
+
+== 0.1.0 (2026-12-22)
+
+* Initial release with recursive scanner (reparse-point safe, bracket-path safe) and drive capacity probing.
+* 3-stage progressive cross-drive SHA-256 deduplicator detecting exact and renamed duplicates.
+* App-schema classifier with mandatory `PROTECT` guardrails on sensitive keys, wallets, and VHD/VHDX containers.
+* Markdown & KDL migration plan export and verified copy-then-delete executor (dry-run default).
+* Dew/DUI + `tgc` desktop interface with KPI cards, capacity bars, tabs, Light/Dark sync, and `app-essentials` Updates & Diagnostics.

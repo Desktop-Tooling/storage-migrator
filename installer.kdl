@@ -1,0 +1,31 @@
+installer {
+    name "Storage Migrator"
+    version "0.1.0"
+    id "DesktopTooling.StorageMigrator"
+    publisher "Desktop-Tooling"
+    description "Cross-drive 3-stage hash deduplicator, app-schema classifier, and safe migration planner"
+    plugin "nsis"
+    app-kind "gui"
+    exe "storage-migrator-gui.exe"
+    path-mode "shim"
+    shim-scope "user"
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\StorageMigrator"
+        outFile "StorageMigrator-0.1.0-windows-x64-setup.exe"
+        startMenuName "Storage Migrator"
+        startMenuComment "Deduplicate drives and plan verified file migrations"
+        productCode "{92C14B8F-55E1-4B83-A102-8C2F5D71A003}"
+        requestExecutionLevel "user"
+        upgradeCode "{A7F31E40-23B8-4E19-9D71-41F8B56C1003}"
+    }
+    files {
+        file "storage-migrator-gui.exe"
+        file "storage-migrator.exe"
+        file "vello_bridge.dll"
+        file "LICENSE"
+        file "README.md"
+    }
+    shims {
+        shim "storage-migrator" target="storage-migrator.exe"
+    }
+}

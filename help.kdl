@@ -1,0 +1,66 @@
+command "storage-migrator" {
+    title "Storage Migrator"
+    summary "Cross-drive 3-stage hash deduplicator, app-schema classifier, and safe migration planner."
+    description "Scans backup and destination drives (skipping reparse points and handling bracketed paths safely), deduplicates exact and renamed files via Size -> 64 KiB Head/Tail SHA-256 -> Full Streaming SHA-256, protects sensitive credentials/keys from auto-deletion, classifies known recording/app schemas, projects drive capacity, and executes copy-verify-delete migrations with dry-run default."
+    homepage "https://github.com/Desktop-Tooling/storage-migrator"
+    issues "https://github.com/Desktop-Tooling/storage-migrator/issues"
+    topic "start" {
+        summary "Common commands to run first"
+        inline #true
+        content "storage-migrator [command] [options]"
+        example "Launch the desktop Storage Migrator GUI" "storage-migrator"
+        example "Scan a folder and emit JSON summary" "storage-migrator scan \"A:\\Documents\\Sound recordings\" --json"
+        example "Find exact and renamed duplicates across source and target" "storage-migrator dedupe --source B:\\backup --target A:\\archive --json"
+        example "Generate a Markdown or KDL migration plan" "storage-migrator plan --source B:\\backup --target A:\\archive --out plan.md"
+        example "Dry-run execute a migration plan" "storage-migrator apply --source B:\\backup --target A:\\archive"
+    }
+    topic "commands" {
+        summary "Subcommands"
+        inline #true
+        topic "gui" {
+            summary "Launch the desktop Storage Migrator GUI (default when no subcommand is given)"
+            content "storage-migrator [gui]"
+        }
+        topic "scan" {
+            summary "Recursively scan a directory tree and report file counts, sizes, and drive capacity"
+            content "storage-migrator scan <dir> [--json]"
+            dominance "high" {
+                option "--json" "Emit JSON output"
+            }
+        }
+        topic "dedupe" {
+            summary "Run 3-stage progressive SHA-256 deduplication across source and target"
+            content "storage-migrator dedupe --source <dir> --target <dir> [--json]"
+            dominance "high" {
+                option "--source" "Source directory to migrate from"
+                option "--target" "Destination directory to compare against"
+                option "--json" "Emit JSON output"
+            }
+        }
+        topic "plan" {
+            summary "Generate a classified migration plan with drive capacity projection"
+            content "storage-migrator plan --source <dir> --target <dir> [--out <file.md|file.kdl>]"
+            dominance "high" {
+                option "--source" "Source directory"
+                option "--target" "Target directory"
+                option "--out" "Output file (.md or .kdl)"
+            }
+        }
+        topic "apply" {
+            summary "Apply a migration plan with copy -> SHA-256 verify -> optional remove (dry-run by default)"
+            content "storage-migrator apply --source <dir> --target <dir> [--execute] [--delete-verified]"
+            dominance "high" {
+                option "--execute" "Perform actual copy operations (default: dry-run)"
+                option "--delete-verified" "Delete source file only after exact byte & SHA-256 verification"
+            }
+        }
+        topic "smoke" {
+            summary "Run a headless DUI light+dark layout smoke check across all tabs"
+            content "storage-migrator smoke"
+        }
+        topic "version" {
+            summary "Print version information"
+            content "storage-migrator version"
+        }
+    }
+}
